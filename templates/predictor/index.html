@@ -1,0 +1,382 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Laptop Price Predictor - Home{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-laptop me-3"></i>Laptop Price Predictor
+            </h1>
+            <p class="lead text-muted">Enter your laptop specifications to get an accurate price prediction in INR</p>
+        </div>
+
+        <!-- Prediction Form -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0"><i class="fas fa-cog me-2"></i>Laptop Configuration</h4>
+            </div>
+            <div class="card-body">
+                <form id="predictionForm">
+                    <div class="row">
+                        <!-- Basic Information -->
+                        <div class="col-md-6">
+                            <h5 class="text-primary mb-3">Basic Information</h5>
+                            
+                            <div class="mb-3">
+                                <label for="company" class="form-label">Brand/Company</label>
+                                <select class="form-select" id="company" name="company" required>
+                                    <option value="">Select Brand</option>
+                                    {% for company in unique_values.Company %}
+                                    <option value="{{ company }}">{{ company }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="type_name" class="form-label">Laptop Type</label>
+                                <select class="form-select" id="type_name" name="type_name" required>
+                                    <option value="">Select Type</option>
+                                    {% for type_name in unique_values.TypeName %}
+                                    <option value="{{ type_name }}">{{ type_name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="screen_resolution" class="form-label">Screen Resolution</label>
+                                <select class="form-select" id="screen_resolution" name="screen_resolution" required>
+                                    <option value="">Select Resolution</option>
+                                    {% for resolution in unique_values.ScreenResolution %}
+                                    <option value="{{ resolution }}">{{ resolution }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="cpu_brand" class="form-label">CPU Brand</label>
+                                <select class="form-select" id="cpu_brand" name="cpu_brand" required>
+                                    <option value="">Select CPU</option>
+                                    {% for cpu in unique_values.Cpu_brand %}
+                                    <option value="{{ cpu }}">{{ cpu }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="gpu_brand" class="form-label">GPU Brand</label>
+                                <select class="form-select" id="gpu_brand" name="gpu_brand" required>
+                                    <option value="">Select GPU</option>
+                                    {% for gpu in unique_values.Gpu_brand %}
+                                    <option value="{{ gpu }}">{{ gpu }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="os" class="form-label">Operating System</label>
+                                <select class="form-select" id="os" name="os" required>
+                                    <option value="">Select OS</option>
+                                    {% for os in unique_values.os %}
+                                    <option value="{{ os }}">{{ os }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Specifications -->
+                        <div class="col-md-6">
+                            <h5 class="text-primary mb-3">Specifications</h5>
+                            
+                            <div class="mb-3">
+                                <label for="ram" class="form-label">RAM (GB)</label>
+                                <select class="form-select" id="ram" name="ram" required>
+                                    <option value="">Select RAM</option>
+                                    {% for ram in unique_values.Ram %}
+                                    <option value="{{ ram }}">{{ ram }} GB</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="weight" class="form-label">Weight (kg)</label>
+                                <input type="number" class="form-control" id="weight" name="weight" 
+                                       step="0.1" min="0.5" max="5" value="2.0" required>
+                                <div class="form-text">Enter weight between 0.5 to 5 kg</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="hdd" class="form-label">HDD Storage (GB)</label>
+                                <select class="form-select" id="hdd" name="hdd">
+                                    <option value="0">No HDD</option>
+                                    {% for hdd in unique_values.HDD %}
+                                    <option value="{{ hdd }}">{{ hdd }} GB</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ssd" class="form-label">SSD Storage (GB)</label>
+                                <select class="form-select" id="ssd" name="ssd">
+                                    <option value="0">No SSD</option>
+                                    {% for ssd in unique_values.SSD %}
+                                    <option value="{{ ssd }}">{{ ssd }} GB</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="ppi" class="form-label">Pixels Per Inch (PPI)</label>
+                                <input type="number" class="form-control" id="ppi" name="ppi" 
+                                       step="0.1" min="50" max="400" value="141.0" required>
+                                <div class="form-text">Enter PPI between 50 to 400</div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="touchscreen" name="touchscreen">
+                                    <label class="form-check-label" for="touchscreen">
+                                        Touchscreen
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="ips" name="ips">
+                                    <label class="form-check-label" for="ips">
+                                        IPS Display
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="text-center mt-4">
+                        <button type="submit" class="btn btn-primary btn-lg" id="predictBtn">
+                            <i class="fas fa-calculator me-2"></i>Predict Price
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="card shadow-lg mt-4" id="resultCard" style="display: none;">
+            <div class="card-header bg-success text-white">
+                <h4 class="mb-0"><i class="fas fa-chart-line me-2"></i>Price Prediction Result</h4>
+            </div>
+            <div class="card-body text-center">
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Predicted Price</h5>
+                        <h2 class="text-success" id="predictedPrice">₹0</h2>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="text-muted">Price Range</h5>
+                        <p class="text-info" id="priceRange">₹0 - ₹0</p>
+                    </div>
+                </div>
+                
+                <!-- Similar Laptops Section -->
+                <div class="mt-4" id="similarLaptopsSection" style="display: none;">
+                    <hr>
+                    <h5 class="text-primary mb-3">
+                        <i class="fas fa-laptop me-2"></i>Similar Laptops in Price Range
+                    </h5>
+                    <div class="row" id="similarLaptopsList">
+                        <!-- Similar laptops will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="mt-3">
+                    <button class="btn btn-outline-primary" onclick="resetForm()">
+                        <i class="fas fa-redo me-2"></i>Try Another Configuration
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Spinner -->
+        <div class="text-center mt-4" id="loadingSpinner" style="display: none;">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="mt-2 text-muted">Analyzing your configuration...</p>
+        </div>
+
+        <!-- Error Alert -->
+        <div class="alert alert-danger mt-4" id="errorAlert" style="display: none;">
+            <i class="fas fa-exclamation-triangle me-2"></i>
+            <span id="errorMessage"></span>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+$(document).ready(function() {
+    $('#predictionForm').on('submit', function(e) {
+        e.preventDefault();
+        predictPrice();
+    });
+    
+    // Add validation states when fields are filled
+    $('.form-control, .form-select').on('change input', function() {
+        const $field = $(this);
+        const value = $field.val();
+        
+        if (value && value.trim() !== '') {
+            $field.removeClass('is-invalid').addClass('is-valid');
+        } else {
+            $field.removeClass('is-valid is-invalid');
+        }
+    });
+    
+    // Handle checkbox changes
+    $('.form-check-input').on('change', function() {
+        const $field = $(this);
+        if ($field.is(':checked')) {
+            $field.removeClass('is-invalid').addClass('is-valid');
+        } else {
+            $field.removeClass('is-valid is-invalid');
+        }
+    });
+});
+
+function predictPrice() {
+    // Show loading spinner
+    $('#loadingSpinner').show();
+    $('#resultCard').hide();
+    $('#errorAlert').hide();
+    
+    // Collect form data
+    const formData = {
+        company: $('#company').val(),
+        type_name: $('#type_name').val(),
+        screen_resolution: $('#screen_resolution').val(),
+        cpu_brand: $('#cpu_brand').val(),
+        gpu_brand: $('#gpu_brand').val(),
+        os: $('#os').val(),
+        ram: $('#ram').val(),
+        weight: $('#weight').val(),
+        hdd: $('#hdd').val(),
+        ssd: $('#ssd').val(),
+        ppi: $('#ppi').val(),
+        touchscreen: $('#touchscreen').is(':checked') ? 1 : 0,
+        ips: $('#ips').is(':checked') ? 1 : 0
+    };
+    
+    // Send prediction request
+    $.ajax({
+        url: '{% url "predict_price" %}',
+        method: 'POST',
+        data: JSON.stringify(formData),
+        contentType: 'application/json',
+        success: function(response) {
+            $('#loadingSpinner').hide();
+            
+            if (response.success) {
+                const price = response.predicted_price;
+                const formattedPrice = response.price_formatted;
+                
+                $('#predictedPrice').text(formattedPrice);
+                
+                // Calculate price range (±10%)
+                const minPrice = Math.round(price * 0.9);
+                const maxPrice = Math.round(price * 1.1);
+                $('#priceRange').text(`₹${minPrice.toLocaleString()} - ₹${maxPrice.toLocaleString()}`);
+                
+                // Display similar laptops if available
+                if (response.similar_laptops && response.similar_laptops.length > 0) {
+                    displaySimilarLaptops(response.similar_laptops);
+                    $('#similarLaptopsSection').show();
+                } else {
+                    $('#similarLaptopsSection').hide();
+                }
+                
+                $('#resultCard').show();
+                
+                // Scroll to result
+                $('html, body').animate({
+                    scrollTop: $('#resultCard').offset().top - 100
+                }, 500);
+            } else {
+                showError(response.error || 'An error occurred during prediction.');
+            }
+        },
+        error: function(xhr, status, error) {
+            $('#loadingSpinner').hide();
+            showError('Failed to connect to the server. Please try again.');
+        }
+    });
+}
+
+function showError(message) {
+    $('#errorMessage').text(message);
+    $('#errorAlert').show();
+}
+
+function displaySimilarLaptops(similarLaptops) {
+    const container = $('#similarLaptopsList');
+    container.empty();
+    
+    similarLaptops.forEach((laptop, index) => {
+        const priceFormatted = `₹${laptop.price.toLocaleString()}`;
+        const priceDiff = Math.round(laptop.price_difference);
+        const priceDiffText = priceDiff === 0 ? 'Exact match' : `₹${priceDiff.toLocaleString()} difference`;
+        
+        const laptopCard = `
+            <div class="col-md-6 col-lg-4 mb-3">
+                <div class="card h-100 border-primary">
+                    <div class="card-body">
+                        <h6 class="card-title text-primary">${laptop.company} ${laptop.type_name}</h6>
+                        <div class="small text-muted">
+                            <div><strong>CPU:</strong> ${laptop.cpu_brand}</div>
+                            <div><strong>GPU:</strong> ${laptop.gpu_brand}</div>
+                            <div><strong>RAM:</strong> ${laptop.ram} GB</div>
+                            <div><strong>Storage:</strong> ${laptop.storage}</div>
+                        </div>
+                        <div class="mt-2">
+                            <span class="badge bg-success">${priceFormatted}</span>
+                            <small class="text-muted d-block">${priceDiffText}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        container.append(laptopCard);
+    });
+}
+
+function resetForm() {
+    // Reset the form
+    $('#predictionForm')[0].reset();
+    
+    // Remove all validation classes and states
+    $('.form-control, .form-select').removeClass('is-valid is-invalid');
+    
+    // Clear any validation messages
+    $('.invalid-feedback').remove();
+    
+    // Hide result sections
+    $('#resultCard').hide();
+    $('#errorAlert').hide();
+    $('#loadingSpinner').hide();
+    $('#similarLaptopsSection').hide();
+    
+    // Reset form validation state
+    $('#predictionForm').removeClass('was-validated');
+    
+    // Scroll back to top of form
+    $('html, body').animate({
+        scrollTop: $('#predictionForm').offset().top - 100
+    }, 500);
+}
+</script>
+{% endblock %} 

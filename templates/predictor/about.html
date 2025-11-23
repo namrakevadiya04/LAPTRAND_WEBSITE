@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}About - Laptop Price Predictor{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-info-circle me-3"></i>About Laptop Price Predictor
+            </h1>
+            <p class="lead text-muted">Learn about our machine learning model and how it predicts laptop prices</p>
+        </div>
+
+        <!-- Data Source -->
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0"><i class="fas fa-database me-2"></i>Data Source</h4>
+            </div>
+            <div class="card-body">
+                <p>The model is trained on a comprehensive dataset containing laptop specifications and prices from various brands and configurations. The dataset includes:</p>
+                <ul>
+                    <li><strong>Multiple Brands:</strong> Apple, Dell, HP, Lenovo, Asus, Acer, and more</li>
+                    <li><strong>Various Types:</strong> Ultrabook, Notebook, Gaming, 2-in-1 Convertible, Workstation</li>
+                    <li><strong>Price Range:</strong> Budget to premium laptops</li>
+                    <li><strong>Currency:</strong> All prices are in Indian Rupees (INR)</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Model Performance -->
+        <div class="card shadow-lg mb-4">
+            <div class="card-header bg-secondary text-white">
+                <h5 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Model Performance</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center">
+                    {% if performance_metrics and performance_metrics.r2 %}
+                        <div class="mb-3">
+                            <h6 class="text-muted">R² Score</h6>
+                            <h4 class="text-success">{{ performance_metrics.r2|floatformat:4 }}</h4>
+                            <small class="text-muted">Model accuracy (0-1 scale)</small>
+                        </div>
+                        <div>
+                            <h6 class="text-muted">Training Data</h6>
+                            <h4 class="text-warning">1000+ Samples</h4>
+                            <small class="text-muted">Comprehensive laptop dataset</small>
+                        </div>
+                    {% else %}
+                        <div class="mb-3">
+                            <h6 class="text-muted">R² Score</h6>
+                            <h4 class="text-success">Calculating...</h4>
+                            <small class="text-muted">Model accuracy (0-1 scale)</small>
+                        </div>
+                        <div>
+                            <h6 class="text-muted">Training Data</h6>
+                            <h4 class="text-warning">1000+ Samples</h4>
+                            <small class="text-muted">Comprehensive laptop dataset</small>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Start -->
+        <div class="card shadow-lg">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="fas fa-rocket me-2"></i>Quick Start</h5>
+            </div>
+            <div class="card-body">
+                <ol class="list-group list-group-numbered">
+                    <li class="list-group-item">Select laptop brand</li>
+                    <li class="list-group-item">Choose laptop type</li>
+                    <li class="list-group-item">Pick screen resolution</li>
+                    <li class="list-group-item">Select CPU and GPU</li>
+                    <li class="list-group-item">Configure RAM and storage</li>
+                    <li class="list-group-item">Click "Predict Price"</li>
+                </ol>
+                <div class="text-center mt-3">
+                    <a href="{% url 'index' %}" class="btn btn-primary">
+                        <i class="fas fa-play me-2"></i>Start Predicting
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 
